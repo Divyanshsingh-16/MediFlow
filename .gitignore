@@ -27,3 +27,6 @@ backend/storage/
 .DS_Store
 .idea/
 .vscode/
+
+test_storage/
+backend/test_storage/
