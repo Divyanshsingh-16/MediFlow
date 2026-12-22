@@ -9,6 +9,8 @@ from sqlalchemy.orm import Session
 
 from app.common.audit import record_audit
 from app.common.pdf import BODY, SECTION, build_pdf, data_table
+from app.common.pagination import PageParams, page_params, paginate
+from app.common.schemas import Page
 from app.core.deps import AuthContext, client_meta, require_permission
 from app.core.errors import NotFound
 from app.database.session import get_db
@@ -49,6 +51,25 @@ def issue_prescription(
     db.commit()
     db.refresh(prescription)
     return PrescriptionOut(**prescription_out(db, prescription))
+
+
+@router.get("", response_model=Page[PrescriptionOut])
+def list_prescriptions(
+    params: PageParams = Depends(page_params),
+    status: str | None = None,
+    patient_id: uuid.UUID | None = None,
+    ctx: AuthContext = Depends(require_permission("prescriptions.read")),
+    db: Session = Depends(get_db),
+) -> Page[PrescriptionOut]:
+    stmt = select(Prescription).where(Prescription.tenant_id == ctx.tenant_id)
+    if status:
+        stmt = stmt.where(Prescription.status == status)
+    if patient_id:
+        stmt = stmt.where(Prescription.patient_id == patient_id)
+    stmt = stmt.order_by(Prescription.created_at.desc())
+    page = paginate(db, stmt, params)
+    page["items"] = [PrescriptionOut(**prescription_out(db, p)) for p in page["items"]]
+    return page
 
 
 @router.get("/patients/{patient_id}/prescriptions", response_model=list[PrescriptionOut])

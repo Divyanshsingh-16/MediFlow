@@ -113,6 +113,24 @@ def update_profile(
     return profile((ctx, account), db)
 
 
+@router.get("/portal/doctors")
+def portal_doctors(data=Depends(portal_ctx), db: Session = Depends(get_db)) -> list[dict]:
+    ctx, _account = data
+    rows = db.execute(
+        select(Doctor, User)
+        .join(User, User.id == Doctor.user_id)
+        .where(Doctor.tenant_id == ctx.tenant_id, Doctor.is_active.is_(True))
+        .order_by(User.full_name)
+    ).all()
+    return [
+        {
+            "id": str(doctor.id), "full_name": user.full_name, "specialty": doctor.specialty,
+            "consultation_fee": str(doctor.consultation_fee),
+        }
+        for doctor, user in rows
+    ]
+
+
 @router.get("/portal/appointments", response_model=list[PortalAppointmentOut])
 def portal_appointments(data=Depends(portal_ctx), db: Session = Depends(get_db)) -> list[PortalAppointmentOut]:
     ctx, account = data
