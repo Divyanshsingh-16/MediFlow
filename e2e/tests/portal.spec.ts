@@ -7,7 +7,7 @@ test('patient portal shows only the patient experience', async ({ page }) => {
   await page.getByTestId('login-submit').click();
 
   await expect(page).toHaveURL(/\/portal/);
-  await expect(page.getByText('Patient portal')).toBeVisible();
+  await expect(page.getByText('Patient portal').first()).toBeVisible();
   await page.getByRole('link', { name: 'My Records' }).click();
   await expect(page.getByRole('heading', { name: 'My records' })).toBeVisible();
 });
