@@ -9,6 +9,7 @@ from app.core.logging import configure_logging
 from app.middleware.request_context import RequestContextMiddleware
 from app.modules.auth.router import router as auth_router
 from app.modules.appointments.router import router as appointments_router
+from app.modules.audit.router import router as audit_router
 from app.modules.billing.router import router as billing_router
 from app.modules.doctors.router import router as doctors_router
 from app.modules.encounters.router import router as encounters_router
@@ -16,8 +17,14 @@ from app.modules.opd.router import router as opd_router
 from app.modules.ipd.router import router as ipd_router
 from app.modules.laboratory.router import router as laboratory_router
 from app.modules.organizations.router import router as organizations_router
+from app.modules.notifications.router import router as notifications_router
+from app.modules.organizations.router import router as organizations_router
+from app.modules.portal.router import router as portal_router
 from app.modules.pharmacy.router import router as pharmacy_router
 from app.modules.prescriptions.router import router as prescriptions_router
+from app.modules.prescriptions.router import router as prescriptions_router
+from app.modules.reports.router import router as reports_router
+from app.modules.superadmin.router import router as superadmin_router
 from app.modules.patients.router import router as patients_router
 from app.modules.users.router import router as users_router
 
@@ -72,6 +79,11 @@ def create_app() -> FastAPI:
     app.include_router(pharmacy_router, prefix=settings.api_v1_prefix)
     app.include_router(laboratory_router, prefix=settings.api_v1_prefix)
     app.include_router(ipd_router, prefix=settings.api_v1_prefix)
+    app.include_router(portal_router, prefix=settings.api_v1_prefix)
+    app.include_router(notifications_router, prefix=settings.api_v1_prefix)
+    app.include_router(reports_router, prefix=settings.api_v1_prefix)
+    app.include_router(audit_router, prefix=settings.api_v1_prefix)
+    app.include_router(superadmin_router, prefix=settings.api_v1_prefix)
     return app
 
 

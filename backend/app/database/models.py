@@ -47,7 +47,7 @@ from app.modules.pharmacy.models import (
     StockTransaction,
     Supplier,
 )
-from app.modules.portal.models import PatientPortalAccount
+from app.modules.portal.models import PatientCorrectionRequest, PatientPortalAccount
 from app.modules.prescriptions.models import Prescription, PrescriptionItem
 from app.modules.rbac.models import MembershipRole, Permission, Role, RolePermission
 from app.modules.users.models import Membership, PasswordResetToken, RefreshToken, User
@@ -62,7 +62,7 @@ __all__ = [
     "Subscription", "SubscriptionPlan", "Patient", "PatientAllergy", "PatientConsent",
     "PatientContact", "PatientDocument", "PatientIdentifier", "Medicine", "MedicineBatch",
     "MedicineCategory", "PharmacyPurchase", "PharmacyPurchaseItem", "PharmacySale",
-    "PharmacySaleItem", "StockTransaction", "Supplier", "PatientPortalAccount",
+    "PharmacySaleItem", "StockTransaction", "Supplier", "PatientPortalAccount", "PatientCorrectionRequest",
     "Prescription", "PrescriptionItem", "MembershipRole", "Permission", "Role",
     "RolePermission", "Membership", "PasswordResetToken", "RefreshToken", "User",
 ]

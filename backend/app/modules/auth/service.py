@@ -209,15 +209,24 @@ def authenticate(db: Session, email: str, password: str, organization_slug: str 
         db.commit()
         raise Unauthorized("Invalid email or password")
 
-    membership = _select_membership(db, user, organization_slug)
+    if user.is_platform_admin:
+        try:
+            membership = _select_membership(db, user, organization_slug)
+        except Forbidden:
+            membership = None
+    else:
+        membership = _select_membership(db, user, organization_slug)
     user.failed_login_attempts = 0
     user.locked_until = None
     user.last_login_at = _now()
-    refresh = _issue_refresh_token(db, user, membership.tenant_id, meta)
-    access = create_access_token(user_id=user.id, membership_id=membership.id, tenant_id=membership.tenant_id)
+    refresh = _issue_refresh_token(db, user, membership.tenant_id if membership else None, meta)
+    access = create_access_token(
+        user_id=user.id, membership_id=membership.id if membership else None,
+        tenant_id=membership.tenant_id if membership else None,
+    )
     record_audit(
         db,
-        tenant_id=membership.tenant_id,
+        tenant_id=membership.tenant_id if membership else None,
         actor_user_id=user.id,
         action="auth.login",
         resource_type="user",
