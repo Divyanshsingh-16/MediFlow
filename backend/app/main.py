@@ -1,0 +1,56 @@
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
+
+from app.core.config import settings
+from app.core.errors import AppError
+from app.core.logging import configure_logging
+from app.middleware.request_context import RequestContextMiddleware
+from app.modules.auth.router import router as auth_router
+from app.modules.organizations.router import router as organizations_router
+
+
+def create_app() -> FastAPI:
+    configure_logging(settings.debug)
+    app = FastAPI(
+        title="MediFlow HMS API",
+        version="1.0.0",
+        description="Multi-tenant Hospital Management System API",
+        docs_url="/api/docs",
+        redoc_url="/api/redoc",
+        openapi_url="/api/openapi.json",
+    )
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origin_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+    app.add_middleware(RequestContextMiddleware)
+
+    @app.exception_handler(AppError)
+    async def app_error_handler(_request: Request, exc: AppError) -> JSONResponse:
+        return JSONResponse(
+            status_code=exc.status_code,
+            content={"error": {"code": exc.code, "message": exc.message, "details": exc.details}},
+        )
+
+    @app.exception_handler(IntegrityError)
+    async def integrity_error_handler(_request: Request, exc: IntegrityError) -> JSONResponse:
+        return JSONResponse(
+            status_code=409,
+            content={"error": {"code": "conflict", "message": "The operation conflicts with existing data"}},
+        )
+
+    @app.get("/health", tags=["system"])
+    def health() -> dict:
+        return {"status": "ok", "service": settings.app_name, "environment": settings.environment}
+
+    app.include_router(auth_router, prefix=settings.api_v1_prefix)
+    app.include_router(organizations_router, prefix=settings.api_v1_prefix)
+    return app
+
+
+app = create_app()
