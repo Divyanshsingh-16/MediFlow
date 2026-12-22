@@ -1,0 +1,78 @@
+@use '@angular/material' as mat;
+
+@import "tailwindcss";
+
+html {
+  @include mat.theme((
+    color: (primary: mat.$azure-palette, tertiary: mat.$green-palette),
+    typography: 'Inter, system-ui, sans-serif',
+    density: 0,
+  ));
+  height: 100%;
+}
+
+:root {
+  --mf-primary: #0f766e;
+  --mf-primary-dark: #115e59;
+  --mf-ink: #0f172a;
+  --mf-muted: #64748b;
+  --mf-line: #e2e8f0;
+  --mf-surface: #f6f8fa;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: var(--mf-surface);
+  color: var(--mf-ink);
+  height: 100%;
+}
+
+* { box-sizing: border-box; }
+
+@mixin mf-button-base {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+  .mf-card {
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+  }
+  .mf-btn {
+    @include mf-button-base;
+  }
+  .mf-btn-primary {
+    @include mf-button-base;
+    @apply bg-teal-700 text-white hover:bg-teal-800;
+  }
+  .mf-btn-secondary {
+    @include mf-button-base;
+    @apply border border-slate-300 bg-white text-slate-700 hover:bg-slate-50;
+  }
+  .mf-btn-danger {
+    @include mf-button-base;
+    @apply bg-rose-600 text-white hover:bg-rose-700;
+  }
+  .mf-btn-ghost {
+    @include mf-button-base;
+    @apply text-slate-600 hover:bg-slate-100;
+  }
+  .mf-input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-600/20;
+  }
+  .mf-label {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .mf-table {
+    @apply w-full text-left text-sm;
+  }
+  .mf-table thead th {
+    @apply border-b border-slate-200 bg-slate-50 px-3 py-2.5 text-xs font-semibold uppercase tracking-wide text-slate-500;
+  }
+  .mf-table tbody td {
+    @apply border-b border-slate-100 px-3 py-2.5 align-middle text-slate-700;
+  }
+  .mf-table tbody tr:hover {
+    @apply bg-slate-50/70;
+  }
+}
