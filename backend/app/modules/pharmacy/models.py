@@ -124,4 +124,5 @@ class StockTransaction(Base, UUIDMixin, TimestampMixin, TenantMixin):
     quantity: Mapped[int] = mapped_column(Integer, nullable=False)  # positive in, negative out
     reference_type: Mapped[str | None] = mapped_column(String(40))
     reference_id: Mapped[uuid.UUID | None] = mapped_column(Uuid)
+    notes: Mapped[str | None] = mapped_column(String(500))
     performed_by: Mapped[uuid.UUID | None] = mapped_column(Uuid, ForeignKey("users.id", ondelete="SET NULL"))
