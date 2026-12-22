@@ -1,3 +1,4 @@
+import json
 import uuid
 from datetime import datetime, timezone
 
@@ -136,7 +137,7 @@ def update_note(db: Session, note: ClinicalNote, payload: dict, user_id: uuid.UU
                 tenant_id=note.tenant_id,
                 clinical_note_id=note.id,
                 version_number=version_count + 1,
-                previous_content=str(snapshot),
+                previous_content=json.dumps(snapshot, default=str),
                 changed_by=user_id,
                 changed_at=_now(),
             )

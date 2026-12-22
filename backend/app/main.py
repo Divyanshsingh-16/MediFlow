@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from app.core.config import settings
 from app.core.errors import AppError
 from app.core.logging import configure_logging
+from app.middleware.rate_limit import AuthRateLimitMiddleware
 from app.middleware.request_context import RequestContextMiddleware
 from app.modules.auth.router import router as auth_router
 from app.modules.appointments.router import router as appointments_router
@@ -47,6 +48,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.add_middleware(RequestContextMiddleware)
+    app.add_middleware(AuthRateLimitMiddleware, max_requests=settings.auth_rate_limit_per_minute)
 
     @app.exception_handler(AppError)
     async def app_error_handler(_request: Request, exc: AppError) -> JSONResponse:

@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     login_lockout_minutes: int = 15
 
     cookie_secure: bool = False
+    auth_rate_limit_per_minute: int = 60
     seed_demo_data: bool = False
 
     @property

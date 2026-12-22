@@ -49,6 +49,9 @@ behind TLS.
   token is logged only outside production.
 - CORS allowlist, security headers (`nosniff`, `DENY`, no-referrer), request
   ids, and Pydantic validation.
+- Per-IP rate limiting on authentication endpoints (60 requests/minute by
+  default). The in-process limiter should be backed by Redis when running
+  multiple API replicas.
 - Secrets through environment variables; `.env` is git-ignored and CI scans for
   leaked secrets.
 
