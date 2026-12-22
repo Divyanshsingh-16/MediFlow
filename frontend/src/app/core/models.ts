@@ -20,6 +20,7 @@ export interface Organization {
   name: string;
   slug: string;
   organization_type: string;
+  registration_number?: string | null;
   email: string;
   timezone: string;
   currency: string;
@@ -494,4 +495,12 @@ export interface Role {
   description?: string | null;
   permissions: string[];
   member_count: number;
+}
+
+export interface Room {
+  id: string;
+  ward_id: string;
+  room_number: string;
+  room_type?: string | null;
+  capacity: number;
 }
