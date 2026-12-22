@@ -1,11 +1,14 @@
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.errors import AppError
 from app.core.logging import configure_logging
+from app.database.session import get_db
 from app.middleware.rate_limit import AuthRateLimitMiddleware
 from app.middleware.request_context import RequestContextMiddleware
 from app.modules.auth.router import router as auth_router
@@ -65,8 +68,21 @@ def create_app() -> FastAPI:
         )
 
     @app.get("/health", tags=["system"])
-    def health() -> dict:
-        return {"status": "ok", "service": settings.app_name, "environment": settings.environment}
+    def health(db: Session = Depends(get_db)) -> JSONResponse:
+        try:
+            db.execute(text("SELECT 1"))
+        except SQLAlchemyError:
+            return JSONResponse(
+                status_code=503, content={"status": "unavailable", "service": settings.app_name}
+            )
+        return JSONResponse(
+            content={
+                "status": "ok",
+                "service": settings.app_name,
+                "environment": settings.environment,
+                "version": "1.0.0",
+            }
+        )
 
     app.include_router(auth_router, prefix=settings.api_v1_prefix)
     app.include_router(organizations_router, prefix=settings.api_v1_prefix)
