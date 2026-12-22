@@ -9,7 +9,7 @@
 
 ## Backend (Pytest + HTTPX TestClient)
 
-Run: `cd backend && pytest -q` (37 tests at the time of writing). In CI the
+Run: `cd backend && pytest -q` (43 tests at the time of writing). In CI the
 same suite runs against PostgreSQL 16 with Redis available.
 
 Coverage map:
@@ -29,18 +29,20 @@ Coverage map:
 | Super admin | organization listing/suspension, platform-only access, plans |
 | Reports | dashboard metrics, bed occupancy |
 | Tenant isolation | cross-tenant patient/appointment/invoice/document/pharmacy/lab access and tenant switching |
+| Security edges | branch-scoped staff, disabled module gates, expired batch sales, refresh-token revocation, reschedule conflicts |
 
 The test database is created per test (`drop_all`/`create_all`), so tests never
 depend on ordering or leftover data.
 
 ## Frontend (Vitest via Angular CLI)
 
-Run: `cd frontend && npx ng test --watch=false` (8 tests).
+Run: `cd frontend && npx ng test --watch=false` (13 tests).
 
 - `auth.service.spec.ts`: in-memory access token, permission checks, session
   clearing on logout, patient routing.
 - `format.spec.ts`: INR/date/age formatting.
 - `ui.spec.ts`: status badge tones.
+- `guards.spec.ts`: permission/module/role guard redirects.
 
 ## End-to-end (Playwright)
 

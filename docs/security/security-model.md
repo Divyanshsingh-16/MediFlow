@@ -58,7 +58,9 @@ behind TLS.
 ## Audit
 
 `audit_logs` is append-only from application workflows: there are no update or
-delete endpoints, and the table has no `updated_at`. Events include login and
+delete endpoints, and the table has no `updated_at`. A database trigger also
+rejects `UPDATE` and `DELETE` on `audit_logs` (PostgreSQL and SQLite), so even a
+buggy query cannot rewrite history. Events include login and
 failed login, user/role changes, patient document upload/download, clinical
 records, prescriptions, invoices/payments/refunds, stock adjustments, lab
 verification/release, admissions/discharge and platform administration.

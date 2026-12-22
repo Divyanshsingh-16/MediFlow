@@ -201,7 +201,7 @@ wards/beds and one admission.
 ## Tests
 
 ```bash
-# Backend (37+ tests, SQLite by default; CI runs them on PostgreSQL)
+# Backend (43+ tests, SQLite by default; CI runs them on PostgreSQL)
 cd backend && pytest -q
 
 # Frontend unit tests
