@@ -63,6 +63,7 @@ import { EmptyState, PageHeader, Pager, Spinner, StatusBadge } from '../../share
               @for (slot of slots(); track slot.start_time) {
                 <button
                   type="button"
+                  data-testid="slot-option"
                   class="rounded-lg border px-2.5 py-1 text-xs font-medium transition"
                   [class]="selectedSlot()?.start_time === slot.start_time ? 'border-teal-600 bg-teal-600 text-white' : slot.available ? 'border-slate-200 bg-white text-slate-600 hover:border-teal-400' : 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300'"
                   [disabled]="!slot.available"
@@ -74,7 +75,7 @@ import { EmptyState, PageHeader, Pager, Spinner, StatusBadge } from '../../share
         </div>
         <div class="md:col-span-3"><label class="mf-label">Reason</label><input class="mf-input" formControlName="reason" /></div>
         <div class="flex items-end justify-end">
-          <button type="button" class="mf-btn-primary" [disabled]="bookingForm.invalid || !selectedSlot() || saving()" (click)="book()">
+          <button type="button" data-testid="confirm-booking" class="mf-btn-primary" [disabled]="bookingForm.invalid || !selectedSlot() || saving()" (click)="book()">
             {{ saving() ? 'Booking...' : 'Confirm booking' }}
           </button>
         </div>

@@ -1,0 +1,41 @@
+name: Deploy (manual)
+
+# Deployment is never automatic. It must be started explicitly from the Actions
+# tab after a reviewed release, and requires the "production" environment approval.
+on:
+  workflow_dispatch:
+    inputs:
+      image_tag:
+        description: Version tag to deploy (for example v1.2.0)
+        required: true
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and push backend
+        run: |
+          docker build -t ghcr.io/${{ github.repository }}/backend:${{ inputs.image_tag }} ./backend
+          docker push ghcr.io/${{ github.repository }}/backend:${{ inputs.image_tag }}
+      - name: Build and push frontend
+        run: |
+          docker build -t ghcr.io/${{ github.repository }}/frontend:${{ inputs.image_tag }} ./frontend
+          docker push ghcr.io/${{ github.repository }}/frontend:${{ inputs.image_tag }}
+      # Server rollout is intentionally not automated here. Use the documented
+      # procedure in docs/deployment/production-deployment.md with the versioned
+      # images above, run migrations, then health-check and verify.

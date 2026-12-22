@@ -51,11 +51,11 @@ import { errorMessage } from '../../core/error.interceptor';
           <form class="mt-7 space-y-4" [formGroup]="form" (ngSubmit)="submit()">
             <div>
               <label class="mf-label" for="email">Email</label>
-              <input id="email" class="mf-input" type="email" formControlName="email" autocomplete="email" placeholder="you@hospital.com" />
+              <input id="email" data-testid="login-email" class="mf-input" type="email" formControlName="email" autocomplete="email" placeholder="you@hospital.com" />
             </div>
             <div>
               <label class="mf-label" for="password">Password</label>
-              <input id="password" class="mf-input" type="password" formControlName="password" autocomplete="current-password" placeholder="••••••••" />
+              <input id="password" data-testid="login-password" class="mf-input" type="password" formControlName="password" autocomplete="current-password" placeholder="••••••••" />
             </div>
             <div>
               <label class="mf-label" for="org">Organization slug <span class="normal-case text-slate-400">(only if you belong to more than one)</span></label>
@@ -64,7 +64,7 @@ import { errorMessage } from '../../core/error.interceptor';
             @if (error()) {
               <p class="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">{{ error() }}</p>
             }
-            <button type="submit" class="mf-btn-primary w-full py-2.5" [disabled]="loading() || form.invalid">
+            <button type="submit" data-testid="login-submit" class="mf-btn-primary w-full py-2.5" [disabled]="loading() || form.invalid">
               @if (loading()) { Signing in... } @else { Sign in }
             </button>
           </form>
