@@ -9,6 +9,7 @@ from app.core.logging import configure_logging
 from app.middleware.request_context import RequestContextMiddleware
 from app.modules.auth.router import router as auth_router
 from app.modules.appointments.router import router as appointments_router
+from app.modules.billing.router import router as billing_router
 from app.modules.doctors.router import router as doctors_router
 from app.modules.encounters.router import router as encounters_router
 from app.modules.opd.router import router as opd_router
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
     app.include_router(opd_router, prefix=settings.api_v1_prefix)
     app.include_router(encounters_router, prefix=settings.api_v1_prefix)
     app.include_router(prescriptions_router, prefix=settings.api_v1_prefix)
+    app.include_router(billing_router, prefix=settings.api_v1_prefix)
     return app
 
 
