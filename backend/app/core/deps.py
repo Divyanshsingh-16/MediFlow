@@ -137,3 +137,12 @@ def client_meta(request: Request) -> dict:
     forwarded = request.headers.get("x-forwarded-for")
     ip = forwarded.split(",")[0].strip() if forwarded else (request.client.host if request.client else None)
     return {"ip_address": ip, "user_agent": request.headers.get("user-agent")}
+
+
+def require_any_permission(*required: str):
+    def dependency(ctx: AuthContext = Depends(get_auth_context)) -> AuthContext:
+        if not (set(required) & ctx.permissions):
+            raise Forbidden(f"Requires one of: {', '.join(required)}")
+        return ctx
+
+    return dependency
